@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<title>Wallet Transaction</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    margin: 40px;
+    background-color: #f5f5f5;
+}
+
+h2{
+    color: #333;
+}
+
+form{
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 350px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+input, select{
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+button{
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+}
+
+table{
+    margin-top: 20px;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+table, th, td{
+    border: 1px solid #ccc;
+}
+
+th{
+    background-color: #007BFF;
+    color: white;
+}
+
+th, td{
+    padding: 10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Wallet Transaction Form</h2>
+<p style="color:red;" th:if="${error}" th:text="${error}"></p>
+<form action="/save" method="post">
+
+User Name:
+<input type="text" name="userName" required>
+
+Wallet ID:
+<input type="text" name="walletId" required>
+
+Transaction Type:
+<select name="transactionType">
+<option value="Credit">Credit</option>
+<option value="Debit">Debit</option>
+</select>
+
+Amount:
+<input type="number" name="amount" required>
+
+Description:
+<input type="text" name="description">
+
+<button type="submit">Submit</button>
+
+</form>
+
+<h2>Transaction Log</h2>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>User</th>
+<th>Wallet</th>
+<th>Type</th>
+<th>Amount</th>
+<th>Description</th>
+<th>Time</th>
+</tr>
+
+<tr th:each="t : ${transactions}">
+<td th:text="${t.id}"></td>
+<td th:text="${t.userName}"></td>
+<td th:text="${t.walletId}"></td>
+<td th:text="${t.transactionType}"></td>
+<td th:text="${t.amount}"></td>
+<td th:text="${t.description}"></td>
+<td th:text="${t.transactionTime}"></td>
+</tr>
+
+</table>
+
+</body>
+</html>
